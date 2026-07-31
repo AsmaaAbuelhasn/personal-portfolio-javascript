@@ -21,6 +21,8 @@ var fontsBtn=document.querySelectorAll(".font-option");
 var colorThem=document.querySelector("#theme-colors-grid");
 var priColor=localStorage.getItem("priColor")
 var secColor=localStorage.getItem("secColor")
+var resetSetting=document.querySelector("#reset-settings")
+var closeSetting =document.querySelector("#close-settings")
 if (priColor && secColor) {
     document.documentElement.style.setProperty("--color-primary", priColor);
     document.documentElement.style.setProperty("--color-secondary", secColor);
@@ -30,11 +32,11 @@ localStorage.setItem("test", "hello");
 console.log(localStorage.getItem("test"))
 var cartona=""
 var purple={ primaryColor :"rgb(99,102,241)", secondaryColor:"rgb(139,92,246)"} 
-, green={primaryColor :"rgb(16,185,129)",secondaryColor: "rgb(5,150,105)"}
- , orange={primaryColor :"rgb(236,72,153)",secondaryColor:" rgb(249,115,22)"}
-  , blue={primaryColor :"rgb(59, 130, 246)",secondaryColor :" rgb(6, 182, 212)"}
-   , pink={primaryColor :"rgb(239, 68, 68)",secondaryColor:" rgb(244, 63, 94)"}
-    , yellow={primaryColor :"rgb(245, 158, 11)",secondaryColor:" rgb(234, 88, 12)"}
+  ,green={primaryColor :"rgb(16,185,129)",secondaryColor: "rgb(5,150,105)"}
+  ,orange={primaryColor :"rgb(236,72,153)",secondaryColor:" rgb(249,115,22)"}
+  ,blue={primaryColor :"rgb(59, 130, 246)",secondaryColor :" rgb(6, 182, 212)"}
+  ,pink={primaryColor :"rgb(239, 68, 68)",secondaryColor:" rgb(244, 63, 94)"}
+  ,yellow={primaryColor :"rgb(245, 158, 11)",secondaryColor:" rgb(234, 88, 12)"}
 
 var colors=[purple,orange, green,blue,pink,yellow];
 for(var i=0 ; i<colors.length ; i++){
@@ -80,6 +82,13 @@ window.scrollTo(0,heroSection.offsetTop);
 console.log("go up")
 })
 
+resetSetting.addEventListener("click",function(){
+     document.body.classList.add("font-tajawal");
+  document.querySelector("html").style=`--color-primary: rgb(99,102,241); --color-secondary: rgb(139,92,246); `
+localStorage.setItem("priColor","rgb(99,102,241)")
+       localStorage.setItem("secColor","rgb(139,92,246)")
+})
+
 gearBtn.addEventListener("click",function(){
 
         if (settingsSidebar.classList.contains("translate-x-full")) {
@@ -94,6 +103,14 @@ gearBtn.addEventListener("click",function(){
 
     }
 
+})
+
+closeSetting.addEventListener("click",function(){
+    console.log("Close me");
+    
+        settingsSidebar.classList.remove("translate-x-full");
+        settingsSidebar.classList.add("translate-x-0")
+   
 })
 
 
